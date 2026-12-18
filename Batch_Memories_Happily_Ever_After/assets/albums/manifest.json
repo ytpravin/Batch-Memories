@@ -1,0 +1,78 @@
+[
+  {
+    "id": "album-1",
+    "title": "New Squad & Celebration Photos",
+    "subtitle": "Campus Bus Ride & Fest Moments",
+    "description": "8 newly added memories \u2014 starting with our campus bus group photo and celebration frames.",
+    "cover": "assets/albums/album-1/photo-01.jpg",
+    "photoCount": 8,
+    "videoCount": 0,
+    "items": [
+      {
+        "id": "album-1-1",
+        "src": "assets/albums/album-1/photo-01.jpg",
+        "kind": "image",
+        "caption": "Campus Bus Ride & Squad"
+      },
+      {
+        "id": "album-1-2",
+        "src": "assets/albums/album-1/photo-02.jpeg",
+        "kind": "image",
+        "caption": "Celebration Moment #2"
+      },
+      {
+        "id": "album-1-3",
+        "src": "assets/albums/album-1/photo-03.jpeg",
+        "kind": "image",
+        "caption": "Celebration Moment #3"
+      },
+      {
+        "id": "album-1-4",
+        "src": "assets/albums/album-1/photo-04.jpeg",
+        "kind": "image",
+        "caption": "Celebration Moment #4"
+      },
+      {
+        "id": "album-1-5",
+        "src": "assets/albums/album-1/photo-05.jpeg",
+        "kind": "image",
+        "caption": "Celebration Moment #5"
+      },
+      {
+        "id": "album-1-6",
+        "src": "assets/albums/album-1/photo-06.jpeg",
+        "kind": "image",
+        "caption": "Celebration Moment #6"
+      },
+      {
+        "id": "album-1-7",
+        "src": "assets/albums/album-1/photo-07.jpeg",
+        "kind": "image",
+        "caption": "Celebration Moment #7"
+      },
+      {
+        "id": "album-1-8",
+        "src": "assets/albums/album-1/photo-08.jpeg",
+        "kind": "image",
+        "caption": "Celebration Moment #8"
+      }
+    ]
+  },
+  {
+    "id": "album-2",
+    "title": "Farewell Video Keepsake",
+    "subtitle": "Living Motion Memory Reel",
+    "description": "Captured batch celebration video clip ready to replay anytime.",
+    "cover": "assets/albums/album-1/photo-02.jpeg",
+    "photoCount": 0,
+    "videoCount": 1,
+    "items": [
+      {
+        "id": "album-2-1",
+        "src": "assets/albums/album-2/video-01.mp4",
+        "kind": "video",
+        "caption": "Batch Farewell Video Keepsake"
+      }
+    ]
+  }
+]

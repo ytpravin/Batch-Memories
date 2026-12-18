@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Batch Memories: Our Happily Ever After</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/theme.css" />
+    <link rel="stylesheet" href="styles/components.css" />
+  </head>
+  <body>
+    <canvas id="twilight-canvas" aria-hidden="true"></canvas>
+
+    <div class="page-shell">
+      <header class="site-nav">
+        <div class="container nav-inner">
+          <a class="brand" href="#top">
+            <span class="brand-lantern" aria-hidden="true">🏮</span>
+            <span>Batch Memories</span>
+          </a>
+          <ul class="nav-links">
+            <li><a href="#memories-albums">Albums</a></li>
+            <li><a href="#memory-wall">Memory Wall</a></li>
+            <li><a href="#letters-board">Letters</a></li>
+            <li><a href="#living-yearbook">Living Yearbook</a></li>
+            <li><a href="#lantern-courtyard">Lantern Sky</a></li>
+          </ul>
+          <div class="nav-actions">
+            <button type="button" class="btn btn-ghost btn-small" id="nav-song-btn">
+              🎵 Play Song
+            </button>
+            <button type="button" class="btn btn-ghost btn-small" id="export-keepsake-btn">
+              Export Keepsake
+            </button>
+            <button
+              type="button"
+              class="btn btn-amber btn-small"
+              data-open-modal="pin-polaroid-modal"
+            >
+              + Pin Memory
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main id="top">
+        <!-- Hero: Magical Campus Setting at Twilight -->
+        <section class="hero" aria-labelledby="hero-heading">
+          <svg
+            class="hero-fairy-lights"
+            viewBox="0 0 1200 90"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M0,12 Q150,62 300,18 T600,20 T900,18 T1200,12"
+              fill="none"
+              stroke="rgba(255, 209, 102, 0.45)"
+              stroke-width="2"
+            />
+            <circle cx="95" cy="36" r="5" fill="#ffd166" />
+            <circle cx="205" cy="38" r="5.5" fill="#f4a236" />
+            <circle cx="345" cy="12" r="4.5" fill="#fff6d6" />
+            <circle cx="480" cy="24" r="5.5" fill="#ffd166" />
+            <circle cx="645" cy="24" r="5" fill="#f4a236" />
+            <circle cx="790" cy="13" r="4.5" fill="#fff6d6" />
+            <circle cx="945" cy="28" r="5.5" fill="#ffd166" />
+            <circle cx="1095" cy="26" r="5" fill="#f4a236" />
+          </svg>
+
+          <div class="hero-moon" aria-hidden="true"></div>
+
+          <div class="hero-content">
+            <div class="sub-banner">✨ A Student Farewell &amp; Web Event ✨</div>
+            <h1 id="hero-heading" class="hero-title">
+              Batch Memories:
+              <span class="gold-accent">Our Happily Ever After</span>
+            </h1>
+            <p class="hero-lead">
+              Transforming real-world campus moments—late-night laughs, friendships, Polaroids, and
+              handwritten letters—into an enchanted, interactive twilight storybook keepsake.
+            </p>
+            <div class="hero-ctas">
+              <a class="btn btn-amber" href="#memories-albums">Browse Memories Albums</a>
+              <button type="button" class="btn btn-ghost" id="hero-song-btn">
+                🎵 Play Farewell Song
+              </button>
+              <a class="btn btn-ghost" href="#memory-wall">Open Memory Wall</a>
+              <button
+                type="button"
+                class="btn btn-ghost"
+                data-open-modal="write-letter-modal"
+              >
+                Write a Farewell Letter
+              </button>
+            </div>
+
+            <div class="hero-stats" aria-label="Keepsake highlights">
+              <div class="hero-stat"><strong id="stat-albums">0</strong> Album Reels</div>
+              <div class="hero-stat"><strong id="stat-album-items">0</strong> Photos &amp; Videos</div>
+              <div class="hero-stat"><strong id="stat-polaroids">0</strong> Polaroids Pinned</div>
+              <div class="hero-stat"><strong id="stat-letters">0</strong> Handwritten Letters</div>
+              <div class="hero-stat"><strong id="stat-lanterns">0</strong> Sky Lanterns Lit</div>
+            </div>
+          </div>
+
+          <!-- Layered Campus Clock Tower & Wrought-Iron Gates Silhouette -->
+          <svg
+            class="campus-skyline"
+            viewBox="0 0 1440 220"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M0,220 L0,145 L90,145 L90,112 L150,92 L210,112 L210,152 L340,152 L340,122 L430,122 L430,150 L575,150 L575,85 L605,40 L635,85 L635,148 L790,148 L790,118 L920,118 L920,152 L1080,152 L1080,104 L1170,88 L1260,104 L1260,150 L1360,150 L1360,130 L1440,130 L1440,220 Z"
+              fill="#080e21"
+            />
+            <!-- Glowing clock face & warm campus windows -->
+            <circle cx="605" cy="96" r="14" fill="#ffd166" opacity="0.92" />
+            <rect x="122" y="128" width="12" height="16" rx="2" fill="#f4a236" opacity="0.8" />
+            <rect x="158" y="128" width="12" height="16" rx="2" fill="#ffd166" opacity="0.7" />
+            <rect x="372" y="138" width="14" height="18" rx="2" fill="#f4a236" opacity="0.78" />
+            <rect x="595" y="130" width="20" height="24" rx="2" fill="#f4a236" opacity="0.75" />
+            <rect x="835" y="136" width="14" height="18" rx="2" fill="#ffd166" opacity="0.75" />
+            <rect x="1150" y="124" width="14" height="18" rx="2" fill="#f4a236" opacity="0.8" />
+            <rect x="1182" y="124" width="14" height="18" rx="2" fill="#ffd166" opacity="0.65" />
+            <!-- Wrought-iron gate arch foreground -->
+            <path
+              d="M0,210 L520,210 M920,210 L1440,210 M520,220 L520,165 Q720,120 920,165 L920,220"
+              fill="none"
+              stroke="#1b2c5c"
+              stroke-width="4"
+            />
+          </svg>
+        </section>
+
+        <!-- Section 0: Memories Albums -->
+        <section id="memories-albums" class="section">
+          <div class="container">
+            <div class="section-header">
+              <span class="section-eyebrow">🎞️ Batch Photo &amp; Video Reels</span>
+              <h2 class="section-title">Memories Albums</h2>
+              <p class="section-subtitle">
+                Browse our curated batch albums filled with real campus snapshots and celebration
+                highlights. Click any frame to view full-screen or pin it to the Polaroid wall.
+              </p>
+            </div>
+
+            <div id="album-selector-grid" class="album-selector-grid" role="tablist" aria-label="Select a memories album"></div>
+
+            <div class="album-active-header">
+              <div>
+                <h3 id="album-active-title">Album</h3>
+                <p id="album-active-desc"></p>
+              </div>
+              <span id="album-active-count" class="album-badge"></span>
+            </div>
+
+            <div id="album-gallery-grid" class="album-gallery-grid"></div>
+          </div>
+        </section>
+
+        <div class="divider-stardust" aria-hidden="true"></div>
+
+        <!-- Section 1: Floating Polaroids (Memory Wall) -->
+        <section id="memory-wall" class="section">
+          <div class="container">
+            <div class="section-header">
+              <span class="section-eyebrow">📸 Floating Polaroids</span>
+              <h2 class="section-title">The Enchanted Memory Wall</h2>
+              <p class="section-subtitle">
+                Scattered candid snapshots swirling in golden stardust. Click any Polaroid to read
+                the full story behind the moment, or pin a new memory of your own.
+              </p>
+            </div>
+
+            <div class="toolbar">
+              <div id="polaroid-filters" class="filter-pills" role="group" aria-label="Filter memories"></div>
+              <button
+                type="button"
+                class="btn btn-amber btn-small"
+                data-open-modal="pin-polaroid-modal"
+              >
+                + Pin a Polaroid
+              </button>
+            </div>
+
+            <div id="polaroid-grid" class="polaroid-grid"></div>
+          </div>
+        </section>
+
+        <div class="divider-stardust" aria-hidden="true"></div>
+
+        <!-- Section 2: Handwritten Letters & Message Board -->
+        <section id="letters-board" class="section">
+          <div class="container">
+            <div class="section-header">
+              <span class="section-eyebrow">✉️ Handwritten Letters</span>
+              <h2 class="section-title">Notes Sealed in Parchment &amp; Gold</h2>
+              <p class="section-subtitle">
+                Warm goodbyes, inside jokes, and midnight gratitude left by batchmates, roommates,
+                and mentors.
+              </p>
+            </div>
+
+            <div class="toolbar">
+              <label class="sr-only" for="letter-search">Search letters</label>
+              <input
+                id="letter-search"
+                class="search-input"
+                type="search"
+                placeholder="Search by name, crew, or note..."
+              />
+              <button
+                type="button"
+                class="btn btn-amber btn-small"
+                data-open-modal="write-letter-modal"
+              >
+                ✍ Write a Letter
+              </button>
+            </div>
+
+            <div id="letters-grid" class="letters-grid"></div>
+          </div>
+        </section>
+
+        <div class="divider-stardust" aria-hidden="true"></div>
+
+        <!-- Section 3: Living Yearbook -->
+        <section id="living-yearbook" class="section">
+          <div class="container">
+            <div class="section-header">
+              <span class="section-eyebrow">📖 Gathering Around Books</span>
+              <h2 class="section-title">Our Living Storybook Yearbook</h2>
+              <p class="section-subtitle">
+                Flip through the four chapters of our campus fairytale—from our first nervous steps
+                through the iron gates to tonight's happily ever after.
+              </p>
+            </div>
+
+            <div class="yearbook-shell">
+              <div id="chapter-tabs" class="chapter-tabs" role="tablist" aria-label="Yearbook chapters"></div>
+              <div id="storybook-spread" class="storybook-spread"></div>
+              <div class="book-controls">
+                <button type="button" class="btn btn-ghost btn-small" id="prev-chapter-btn">
+                  ← Previous Chapter
+                </button>
+                <span id="chapter-indicator"></span>
+                <button type="button" class="btn btn-ghost btn-small" id="next-chapter-btn">
+                  Next Chapter →
+                </button>
+              </div>
+            </div>
+
+            <div id="superlatives-grid" class="superlatives-grid" aria-label="Batch superlatives"></div>
+          </div>
+        </section>
+
+        <div class="divider-stardust" aria-hidden="true"></div>
+
+        <!-- Section 4: Warm Lighting & Lantern Wish Sky -->
+        <section id="lantern-courtyard" class="section">
+          <div class="container">
+            <div class="section-header">
+              <span class="section-eyebrow">🏮 Lanterns &amp; Starry Sky</span>
+              <h2 class="section-title">Release a Farewell Sky Lantern</h2>
+              <p class="section-subtitle">
+                Send a wish into the twilight sky for the friends who turned ordinary college days
+                into magic.
+              </p>
+            </div>
+
+            <div class="lantern-stage">
+              <div id="lantern-sky-layer" class="lantern-sky-layer" aria-hidden="true"></div>
+
+              <form id="lantern-form" class="lantern-form">
+                <label class="sr-only" for="wish-author">Your Name</label>
+                <input
+                  id="wish-author"
+                  class="field-input"
+                  type="text"
+                  maxlength="40"
+                  placeholder="Your name"
+                  required
+                />
+                <label class="sr-only" for="wish-text">Your Farewell Wish</label>
+                <input
+                  id="wish-text"
+                  class="field-input"
+                  type="text"
+                  maxlength="160"
+                  placeholder="Write a wish for the batch..."
+                  required
+                />
+                <button type="submit" class="btn btn-amber">Light Lantern 🏮</button>
+              </form>
+
+              <div id="wish-constellation" class="wish-constellation"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <p>
+            <strong>Batch Memories: Our Happily Ever After</strong> · A Student Farewell &amp;
+            Prompt-to-Web Event Keepsake
+          </p>
+          <p>Memories added in this browser are saved automatically in local storage.</p>
+          <div class="footer-actions">
+            <button type="button" class="btn btn-ghost btn-small" id="reset-demo-btn">
+              Reset Demo Memories
+            </button>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Floating Farewell Soundtrack Player -->
+    <aside class="music-player-bar" aria-label="Farewell soundtrack player">
+      <div id="music-eq" class="eq-bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="music-track-info">
+        <span class="music-track-title">Our Happily Ever After</span>
+        <span id="music-track-status" class="music-track-sub">Farewell Melody · Ready</span>
+      </div>
+      <button type="button" class="btn btn-amber btn-small" id="player-toggle-btn">
+        ▶ Play
+      </button>
+      <label class="sr-only" for="player-volume">Song volume</label>
+      <input
+        id="player-volume"
+        class="music-volume"
+        type="range"
+        min="0"
+        max="1"
+        step="0.05"
+        value="0.65"
+        aria-label="Song volume"
+      />
+      <audio
+        id="farewell-audio"
+        src="assets/audio/our-happily-ever-after.wav"
+        loop
+        preload="auto"
+      ></audio>
+    </aside>
+
+    <!-- Modal: Polaroid Lightbox -->
+    <div id="lightbox-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="lightbox-title" class="modal-title">Memory</h3>
+          <button type="button" class="close-btn" data-close-modal aria-label="Close">×</button>
+        </div>
+        <div id="lightbox-body"></div>
+      </div>
+    </div>
+
+    <!-- Modal: Album Media Viewer -->
+    <div id="album-lightbox-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="album-lightbox-title">
+      <div class="modal-card modal-card-wide">
+        <div class="modal-header">
+          <h3 id="album-lightbox-title" class="modal-title">Album Frame</h3>
+          <button type="button" class="close-btn" data-close-modal aria-label="Close">×</button>
+        </div>
+        <div id="album-lightbox-media" class="album-lightbox-media"></div>
+        <div class="album-lightbox-bar">
+          <p id="album-lightbox-counter" class="lightbox-meta"></p>
+          <div class="album-lightbox-actions">
+            <button type="button" class="btn btn-ghost btn-small" id="album-prev-btn">← Prev</button>
+            <button type="button" class="btn btn-ghost btn-small" id="album-next-btn">Next →</button>
+            <button type="button" class="btn btn-amber btn-small" id="album-pin-btn">Pin to Memory Wall ✨</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Pin a New Polaroid -->
+    <div id="pin-polaroid-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="pin-modal-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="pin-modal-title" class="modal-title">Pin a New Polaroid Memory</h3>
+          <button type="button" class="close-btn" data-close-modal aria-label="Close">×</button>
+        </div>
+        <form id="polaroid-form" class="form-stack">
+          <label class="form-label">
+            Memory Title
+            <input id="polaroid-title" class="field-input" type="text" maxlength="70" required placeholder="e.g., Sunset on Hostel Terrace" />
+          </label>
+          <label class="form-label">
+            Category
+            <select id="polaroid-category" class="field-select">
+              <option value="Late-Night Laughs">Late-Night Laughs</option>
+              <option value="Campus Tales">Campus Tales</option>
+              <option value="Inside Jokes">Inside Jokes</option>
+              <option value="Last Days">Last Days</option>
+            </select>
+          </label>
+          <label class="form-label">
+            Twilight Card Scene (if not uploading a photo)
+            <select id="polaroid-scene" class="field-select">
+              <option value="lanterns">🏮 Twilight Lanterns</option>
+              <option value="clocktower">🕰️ Clock Tower Dusk</option>
+              <option value="stargazing">🌙 Rooftop Starlight</option>
+              <option value="chai">☕ Midnight Canteen</option>
+            </select>
+          </label>
+          <label class="form-label">
+            Optional Photo Upload (max 2 MB)
+            <input id="polaroid-file" class="field-input" type="file" accept="image/*" />
+          </label>
+          <label class="form-label">
+            Your Name
+            <input id="polaroid-author" class="field-input" type="text" maxlength="40" placeholder="e.g., Sara" />
+          </label>
+          <label class="form-label">
+            The Story Behind It
+            <textarea id="polaroid-caption" class="field-textarea" maxlength="260" required placeholder="What happened in this moment?"></textarea>
+          </label>
+          <button type="submit" class="btn btn-amber">Pin to Memory Wall ✨</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal: Write a Farewell Letter -->
+    <div id="write-letter-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="letter-modal-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="letter-modal-title" class="modal-title">Write a Handwritten Farewell Letter</h3>
+          <button type="button" class="close-btn" data-close-modal aria-label="Close">×</button>
+        </div>
+        <form id="letter-form" class="form-stack">
+          <label class="form-label">
+            From
+            <input id="letter-from" class="field-input" type="text" maxlength="50" required placeholder="Your name" />
+          </label>
+          <label class="form-label">
+            To (Friend, Hostel Wing, or Whole Batch)
+            <input id="letter-to" class="field-input" type="text" maxlength="60" placeholder="e.g., Class of Happily Ever After" />
+          </label>
+          <label class="form-label">
+            Wax Seal Emblem
+            <select id="letter-seal" class="field-select">
+              <option value="🏮">🏮 Glowing Lantern</option>
+              <option value="🌙">🌙 Crescent Moon</option>
+              <option value="✨">✨ Golden Stardust</option>
+              <option value="☕">☕ Midnight Chai</option>
+              <option value="🎶">🎶 Courtyard Song</option>
+              <option value="📜">📜 Storybook Scroll</option>
+            </select>
+          </label>
+          <label class="form-label">
+            Your Message
+            <textarea id="letter-message" class="field-textarea" maxlength="360" required placeholder="Write something they'll smile reading years from now..."></textarea>
+          </label>
+          <button type="submit" class="btn btn-amber">Seal &amp; Pin Letter ✉️</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/canvas.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
